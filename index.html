@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETF Picker - Find Your Perfect ETF</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ETF Picker</h1>
+            <p class="subtitle">Find the right ETFs for your investment goals</p>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" onclick="showTab('quiz')">Quiz</button>
+                <button class="nav-tab" onclick="showTab('compare')">Compare ETFs</button>
+            </nav>
+        </header>
+
+        <!-- API Configuration -->
+        <div id="api-config" class="api-config">
+            <div class="api-config-header" onclick="toggleApiConfig()">
+                <span>API Settings</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="api-config-body">
+                <p>Enter your <a href="https://finnhub.io" target="_blank">Finnhub API</a> key for live prices:</p>
+                <div class="api-input-group">
+                    <input type="text" id="api-key-input" placeholder="Your Finnhub API key">
+                    <button onclick="saveApiKey()">Save</button>
+                </div>
+                <p class="api-status" id="api-status"></p>
+            </div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-card">
+                <div class="welcome-icon">📊</div>
+                <h2>Discover Your Ideal ETFs</h2>
+                <p>Answer a few questions about your investment preferences, and we'll recommend ETFs tailored to your goals.</p>
+                <ul class="features">
+                    <li>5 quick questions</li>
+                    <li>Personalized recommendations</li>
+                    <li>Live market prices</li>
+                </ul>
+                <button class="btn-primary" onclick="startQuiz()">Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span class="progress-text" id="progress-text">Question 1 of 5</span>
+            </div>
+
+            <div class="quiz-card" id="quiz-card">
+                <h2 id="question-title"></h2>
+                <div class="options" id="options-container"></div>
+            </div>
+
+            <div class="quiz-nav">
+                <button class="btn-secondary" id="prev-btn" onclick="prevQuestion()" disabled>Back</button>
+                <button class="btn-primary" id="next-btn" onclick="nextQuestion()" disabled>Next</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <h2>Your ETF Recommendations</h2>
+            <p class="results-subtitle">Based on your investment profile</p>
+
+            <div class="profile-summary" id="profile-summary"></div>
+
+            <p class="compare-hint">Select ETFs to compare:</p>
+            <div class="results-grid" id="results-grid">
+                <!-- ETF cards will be inserted here -->
+            </div>
+
+            <button class="btn-primary" id="compare-btn" onclick="showComparison()" disabled>Compare Selected (0)</button>
+            <button class="btn-secondary" onclick="restartQuiz()">Take Quiz Again</button>
+        </div>
+
+        <!-- Compare Tab -->
+        <div id="compare-tab" class="screen">
+            <div class="compare-container">
+                <h2>Compare Any ETFs</h2>
+                <p class="compare-subtitle">Search and select ETFs to compare side by side</p>
+
+                <div class="etf-search-box">
+                    <input type="text" id="etf-search" placeholder="Search ETFs by ticker or name..." oninput="filterETFList()">
+                </div>
+
+                <div class="compare-layout">
+                    <div class="etf-list-panel">
+                        <h3>Available ETFs <span id="etf-count"></span></h3>
+                        <div class="etf-list" id="etf-list">
+                            <!-- ETF items will be inserted here -->
+                        </div>
+                    </div>
+
+                    <div class="selected-panel">
+                        <h3>Selected for Comparison <span id="selected-count">(0)</span></h3>
+                        <div class="selected-list" id="selected-list">
+                            <p class="empty-message">Click ETFs to add them here</p>
+                        </div>
+                        <button class="btn-primary" id="run-compare-btn" onclick="runComparison()" disabled>Compare Selected</button>
+                        <button class="btn-secondary" onclick="clearSelection()">Clear All</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Modal -->
+        <div id="comparison-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>ETF Comparison</h2>
+                    <button class="modal-close" onclick="closeComparison()">&times;</button>
+                </div>
+                <div class="comparison-table-wrapper">
+                    <table class="comparison-table" id="comparison-table">
+                        <!-- Comparison data inserted here -->
+                    </table>
+                </div>
+                <button class="btn-secondary" onclick="closeComparison()">Close</button>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen">
+            <div class="loader"></div>
+            <p>Finding the best ETFs for you...</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Data provided by <a href="https://finnhub.io" target="_blank">Finnhub</a> | For educational purposes only</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
