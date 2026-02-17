@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,11 +9,34 @@
 <body>
     <div class="container">
         <header>
-            <h1>ETF Picker</h1>
+            <div class="header-top">
+                <h1>ETF Picker</h1>
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
+                    <span class="theme-icon">&#9789;</span>
+                </button>
+            </div>
             <p class="subtitle">Find the right ETFs for your investment goals</p>
             <nav class="nav-tabs">
-                <button class="nav-tab active" onclick="showTab('quiz')">Quiz</button>
-                <button class="nav-tab" onclick="showTab('compare')">Compare ETFs</button>
+                <button class="nav-tab active" data-tab="quiz">
+                    <span class="tab-icon">&#9989;</span>
+                    <span class="tab-label">Quiz</span>
+                </button>
+                <button class="nav-tab" data-tab="browse">
+                    <span class="tab-icon">&#128218;</span>
+                    <span class="tab-label">Browse</span>
+                </button>
+                <button class="nav-tab" data-tab="compare">
+                    <span class="tab-icon">&#9878;</span>
+                    <span class="tab-label">Compare</span>
+                </button>
+                <button class="nav-tab" data-tab="watchlist">
+                    <span class="tab-icon">&#11088;</span>
+                    <span class="tab-label">Watchlist</span>
+                </button>
+                <button class="nav-tab" data-tab="portfolio">
+                    <span class="tab-icon">&#128188;</span>
+                    <span class="tab-label">Portfolio</span>
+                </button>
             </nav>
         </header>
 
@@ -21,7 +44,7 @@
         <div id="api-config" class="api-config">
             <div class="api-config-header" onclick="toggleApiConfig()">
                 <span>API Settings</span>
-                <span class="toggle-icon">▼</span>
+                <span class="toggle-icon">&#9660;</span>
             </div>
             <div class="api-config-body">
                 <p>Enter your <a href="https://finnhub.io" target="_blank">Finnhub API</a> key for live prices:</p>
@@ -36,7 +59,7 @@
         <!-- Welcome Screen -->
         <div id="welcome-screen" class="screen active">
             <div class="welcome-card">
-                <div class="welcome-icon">📊</div>
+                <div class="welcome-icon">&#128200;</div>
                 <h2>Discover Your Ideal ETFs</h2>
                 <p>Answer a few questions about your investment preferences, and we'll recommend ETFs tailored to your goals.</p>
                 <ul class="features">
@@ -76,12 +99,57 @@
             <div class="profile-summary" id="profile-summary"></div>
 
             <p class="compare-hint">Select ETFs to compare:</p>
-            <div class="results-grid" id="results-grid">
-                <!-- ETF cards will be inserted here -->
-            </div>
+            <div class="results-grid" id="results-grid"></div>
 
             <button class="btn-primary" id="compare-btn" onclick="showComparison()" disabled>Compare Selected (0)</button>
             <button class="btn-secondary" onclick="restartQuiz()">Take Quiz Again</button>
+        </div>
+
+        <!-- Browse Screen -->
+        <div id="browse-screen" class="screen">
+            <h2>Browse ETF Categories</h2>
+            <p class="browse-subtitle">Explore ETFs organized by category</p>
+            <div class="category-grid" id="category-grid"></div>
+        </div>
+
+        <!-- Browse Category Detail -->
+        <div id="browse-category-screen" class="screen">
+            <button class="btn-back" onclick="showScreen('browse-screen')">&#8592; All Categories</button>
+            <h2 id="browse-category-title"></h2>
+            <p class="browse-category-desc" id="browse-category-desc"></p>
+            <div class="browse-etf-grid" id="browse-etf-grid"></div>
+        </div>
+
+        <!-- ETF Detail Screen -->
+        <div id="detail-screen" class="screen">
+            <button class="btn-back" id="detail-back-btn">&#8592; Back</button>
+            <div class="detail-hero" id="detail-hero"></div>
+            <div class="detail-actions" id="detail-actions"></div>
+            <div class="detail-metrics" id="detail-metrics"></div>
+            <div class="detail-returns" id="detail-returns"></div>
+            <div class="detail-holdings" id="detail-holdings"></div>
+        </div>
+
+        <!-- Watchlist Screen -->
+        <div id="watchlist-screen" class="screen">
+            <h2>Your Watchlist</h2>
+            <p class="watchlist-subtitle">ETFs you're keeping an eye on</p>
+            <div id="watchlist-content"></div>
+        </div>
+
+        <!-- Portfolio Screen -->
+        <div id="portfolio-screen" class="screen">
+            <h2>Portfolio Builder</h2>
+            <p class="portfolio-subtitle">Build and analyze your ETF portfolio</p>
+
+            <div class="portfolio-add-section">
+                <div class="portfolio-search-box">
+                    <input type="text" id="portfolio-search" placeholder="Search ETFs to add..." oninput="filterPortfolioSearch()">
+                    <div class="portfolio-search-dropdown" id="portfolio-search-dropdown"></div>
+                </div>
+            </div>
+
+            <div id="portfolio-content"></div>
         </div>
 
         <!-- Compare Tab -->
@@ -97,9 +165,7 @@
                 <div class="compare-layout">
                     <div class="etf-list-panel">
                         <h3>Available ETFs <span id="etf-count"></span></h3>
-                        <div class="etf-list" id="etf-list">
-                            <!-- ETF items will be inserted here -->
-                        </div>
+                        <div class="etf-list" id="etf-list"></div>
                     </div>
 
                     <div class="selected-panel">
@@ -122,9 +188,7 @@
                     <button class="modal-close" onclick="closeComparison()">&times;</button>
                 </div>
                 <div class="comparison-table-wrapper">
-                    <table class="comparison-table" id="comparison-table">
-                        <!-- Comparison data inserted here -->
-                    </table>
+                    <table class="comparison-table" id="comparison-table"></table>
                 </div>
                 <button class="btn-secondary" onclick="closeComparison()">Close</button>
             </div>
